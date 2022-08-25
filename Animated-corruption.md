@@ -3,11 +3,13 @@ These parameters let you control the result of animated corruption.
 ### `-breaks (def, 0, 0-100)`
 The chance that decides whether pngfucker corrupts an image or leaves it alone.  
 This is useful if you want an image to have gaps in between corrupted images, hence the name (taking a break)
-<p float="left">
-  <img src="https://cdn.discordapp.com/attachments/901154533730828328/1012439303328116847/cioss-prebreaks.png" width="150"/>
-  <img src="https://cdn.discordapp.com/attachments/901154533730828328/1012439187426918410/cioss-postbreaks.png" width="150"/>
-</p>
 
+| Original | Without `-breaks` | `-breaks 50` |
+| :------: | :---------------: | :----------: |
+| ![original](https://cdn.discordapp.com/attachments/901154533730828328/1012441498308059216/cioss.png) | ![without](https://cdn.discordapp.com/attachments/901154533730828328/1012439303328116847/cioss-prebreaks.png) | ![with](https://cdn.discordapp.com/attachments/901154533730828328/1012439187426918410/cioss-postbreaks.png) |
+
+Center: `node pngfucker.js -input cioss.png -frames 30 -fps 10 -crunch 60 -seed 100 -splits 1 -regions 0 -shift -1 -div 1 -blackbg 1 -rmin -10 -rmax -8 -randshift 1`  
+Right: `node pngfucker.js -input cioss.png -frames 30 -fps 10 -crunch 60 -seed 100 -splits 1 -regions 0 -shift -1 -div 1 -blackbg 1 -rmin -10 -rmax -8 -randshift 1 -breaks 50`
   
 #
 These 3 parameters let you turn a single-frame PNG into an animated corrupted APNG!  
