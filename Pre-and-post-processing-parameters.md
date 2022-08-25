@@ -13,7 +13,7 @@ Divides output image size by this value.
 This is often useful, because corruption on large, detail-filled images often looks bad.  
 `-div` and `-crunch` is a good combination to make corruption look better!
 
-### Note that both -mul and -div are applied! You can use whichever you wish.   
+**Note that both -mul and -div are applied! You can use whichever you wish.**
   
 ### `-seed (def. random number between 0 and 65536)`
 Lets you reuse corruption randomisation!  
