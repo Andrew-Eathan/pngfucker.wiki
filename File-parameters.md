@@ -1,4 +1,3 @@
-# File parameters
 These parameters control the file input/output!
 
 ### `-input (path)`
