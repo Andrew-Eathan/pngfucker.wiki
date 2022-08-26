@@ -1,5 +1,8 @@
 These parameters let you control the result of animated corruption.
 
+# `-randshift (def. 0, any number above 0)`
+This adds randomness to `-shift`! `-shift` doesn't need to be non-zero for this to work.  
+
 # `-breaks (def, 0, 0-100)`
 The chance that decides whether pngfucker corrupts a frame of an animated image, or leaves it alone.  
 This is useful if you want an image to have gaps in between corrupted images, hence the name (taking a break)
