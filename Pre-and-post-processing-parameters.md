@@ -51,6 +51,13 @@ This gives a nice, pixel-like effect to the glitching, and it mostly works well 
 This parameter is a good alternative to -div, because you won't have to resize it back to normal size afterwards.  
 NOTE: Don't add a percent sign! Resizing and crunching uses nearest-neighbor interpolation, so you can enjoy crispy glitching.   
 
+| Original | `-crunch 100` | `-crunch 50` |
+| :------: | :--------: | :---------: |
+| ![eathan](https://user-images.githubusercontent.com/42521608/186766074-cc400495-9510-41d4-afc3-8837fa836e30.png) | ![output](https://user-images.githubusercontent.com/42521608/186906314-9dfd4505-9d5a-4f6a-9d30-c500f6f47f4b.png) | ![output](https://user-images.githubusercontent.com/42521608/186906208-5340fdc0-3715-4512-b57d-71354dbafcee.png) |
+
+#2: `node pngfucker.js -input eathan.png -seed 2 -splits 1 -splitmin 50 -clamp 0 -blackbg 1 -regions 3 -crunch 100`  
+#3: `node pngfucker.js -input eathan.png -seed 2 -splits 1 -splitmin 50 -clamp 0 -blackbg 1 -regions 3 -crunch 50`
+
 # `-blackbg (def. 0, 0 - no, 1 - yes)`
 Normally, due to the way pngfucker corrupts images, alpha bits get mangled with RGB bits, causing changes in transparency for some pixels.  
 Usually, it looks way too "bright" on a white background, so `-blackbg 1` underlays a black background behind the image, increasing the contrast of the image in the process and giving the corruption a nice rough effect.  
