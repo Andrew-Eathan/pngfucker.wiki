@@ -53,7 +53,8 @@ Maximum split start area in height percentage.
 
 #2: `node pngfucker.js -input eathan.png -seed 2 -splits 2 -regions 0 -crunch 50 -blackbg 1`  
 #3: `node pngfucker.js -input eathan.png -seed 7 -splits 4 -regions 0 -crunch 60 -blackbg 1`  
-#4: `node pngfucker.js -input eathan.png -seed 2 -splits 2 -regions 0 -crunch 50 -blackbg 1 -splitmin 50` 
+#4: `node pngfucker.js -input eathan.png -seed 2 -splits 2 -regions 0 -crunch 50 -blackbg 1 -splitmin 50`
+ 
  
 Animated `-splits` corruption example:
 | Original | Splits |
