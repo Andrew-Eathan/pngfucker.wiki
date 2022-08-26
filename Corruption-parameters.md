@@ -1,6 +1,6 @@
 These parameters are the backbone of pngfucker and give it its signature look and effect.  
 
-### `-shift (def. 0)`  
+# `-shift (def. 0)`  
 Bitshift the image buffer to the right by this amount.  
 Negative amounts shift to the left!  
 | Original | `-shift 1` | `-shift -8` | `-shift -3` |
@@ -15,7 +15,7 @@ Negative amounts shift to the left!
   
 ***
 
-### `-regions (def. 4)`  
+# `-regions (def. 4)`  
 Creates corrupted "regions". This bitshifts the image buffer in a small area and swaps image bytes around.  
 This property has two sub-properties:
 #### `-rmin (def. -8)`  
@@ -35,7 +35,9 @@ For example, a 1000x500 image with `-rmin -5` and `-rmax -2` means `rmin = 500 /
 #3: `node pngfucker.js -input eathan.png -seed 1 -splits 0 -regions 32 -rmin 2 -rmax 12 -crunch 100 -blackbg 1`  
 #4: `node pngfucker.js -input eathan.png -seed 1 -splits 0 -regions 4 -rmin 10 -rmax 15 -crunch 100 -blackbg 1 -crunch 60`    
 
-### `-splits (def. 2)`  
+***
+
+# `-splits (def. 2)`  
 A corruption effect where the image buffer is crunched and expanded, to give the effect of the image being sliced in half horizontally.  
 This simulates missing chunks and bits of a real corrupted image.  
 NOTE: This also performs a bitshift, but it doesn't reverse it afterwards, leaving the image glitched after a split.  
@@ -55,6 +57,15 @@ Maximum split start area in height percentage.
 #3: `node pngfucker.js -input eathan.png -seed 7 -splits 4 -regions 0 -crunch 60 -blackbg 1`  
 #4: `node pngfucker.js -input eathan.png -seed 2 -splits 2 -regions 0 -crunch 50 -blackbg 1 -splitmin 50`
  
+** **  
+
+`-splitmin` being used to only glitch the reflection side of an APNG:
+| Original | Without `-splitmin` | `-splitmin 60` |
+| :------: | :--------: | :---------: |
+| ![apngtest](https://cdn.discordapp.com/attachments/419150279137820673/1012701812836540476/apngtest.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012701308576338001/output.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012701229144612924/output.png) |
+
+#2: `node pngfucker.js -input apngtest.png -seed 2 -splits 2 -clamp 0 -regions 0 -crunch 50`  
+#3: `node pngfucker.js -input apngtest.png -seed 2 -splits 2 -clamp 0 -regions 0 -crunch 50 -splitmin 60`
  
 Animated `-splits` corruption example:
 | Original | Splits |
