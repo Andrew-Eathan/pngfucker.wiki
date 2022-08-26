@@ -39,10 +39,10 @@ This doesn't affect the ability to recreate the APNG corruption, so using the sa
 | :------: | :--------: | :---------: |
 | ![cube](https://cdn.discordapp.com/attachments/419150279137820673/1012691998962094250/cube.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012692873646452766/output.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012692160329568277/output.png) |
 
-</details>
-
 #2: `node pngfucker.js -input cube.png -seed 0 -blackbg 1`  
 #3: `node pngfucker.js -input cube.png -seed 0 -blackbg 1 -staticseed 1`
+
+</details>
 
 
 # `-crunch (def. 100, 1-100)`
@@ -58,7 +58,6 @@ Usually, it looks way too "bright" on a white background, so `-blackbg 1` underl
 # `-clamp (def. 1, 0 - no, 1 - yes)`
 This "localises" the corruption on a transparent image/APNG, ignoring corruption outside the "main area" of the image (unless its pixel delta is >64)  
 Without it, corruption affects the whole image. See the examples below for more information!  
-NOTE: `-clamp` isn't compatible with `-blackbg`! (yet)
 
 <details>
 <summary><b>Epilepsy warning, flashy example</b></summary>
