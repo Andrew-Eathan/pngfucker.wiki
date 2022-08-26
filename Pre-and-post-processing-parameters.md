@@ -62,7 +62,18 @@ NOTE: Don't add a percent sign! Resizing and crunching uses nearest-neighbor int
 # `-blackbg (def. 0, 0 - no, 1 - yes)`
 Normally, due to the way pngfucker corrupts images, alpha bits get mangled with RGB bits, causing changes in transparency for some pixels.  
 Usually, it looks way too "bright" on a white background, so `-blackbg 1` underlays a black background behind the image, increasing the contrast of the image in the process and giving the corruption a nice rough effect.  
+
+| Original | Without `-blackbg` | `-blackbg 1` |
+| :------: | :--------: | :---------: |
+| ![eathan](https://user-images.githubusercontent.com/42521608/186766074-cc400495-9510-41d4-afc3-8837fa836e30.png) | ![output](https://user-images.githubusercontent.com/42521608/186908284-dcfa3533-826a-4d66-a325-1f61f0513410.png) | ![output](https://user-images.githubusercontent.com/42521608/186908208-a0197745-575e-4e85-8d2f-464dcc6f8f90.png) |
+
+**NOTE**: If you're viewing this with a dark theme (or anything that makes the page dark), you might not see the difference easily.  
+
+#2: `node pngfucker.js -input eathan.png -seed 2 -splits 1 -splitmin 50 -crunch 50`  
+#3: `node pngfucker.js -input eathan.png -seed 2 -splits 1 -splitmin 50 -crunch 50 -blackbg 1`
   
+
+
 # `-clamp (def. 1, 0 - no, 1 - yes)`
 This "localises" the corruption on a transparent image/APNG, ignoring corruption outside the "main area" of the image (unless its pixel delta is >64)  
 Without it, corruption affects the whole image. See the examples below for more information!  
