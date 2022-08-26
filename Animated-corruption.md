@@ -12,8 +12,9 @@ This is useful if you want an image to have gaps in between corrupted images, he
 #3: `node pngfucker.js -input cioss.png -frames 30 -fps 10 -crunch 60 -seed 100 -splits 1 -regions 0 -shift -1 -div 1 -blackbg 1 -rmin -10 -rmax -8 -randshift 1 -breaks 50`
   
 #
-These 3 parameters let you turn a single-frame PNG into an animated corrupted APNG!  
+These 2 parameters let you turn a single-frame PNG into an animated corrupted APNG!  
 To enable this, set -frames and -fps to anything other than 0.  
+These won't work for APNG inputs, only for single-frame PNGs!
   
 # `-frames (def. 0, no actual limit)`
 How many corrupted frames the APNG should have.
