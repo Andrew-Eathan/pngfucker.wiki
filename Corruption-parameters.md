@@ -40,3 +40,17 @@ A corruption effect where the image buffer is crunched and expanded, to give the
 This simulates missing chunks and bits of a real corrupted image.  
 NOTE: This also performs a bitshift, but it doesn't reverse it afterwards, leaving the image glitched after a split.  
 This means that everything in your image will be glitched below the split line. This might be good or bad depending on what you want!  
+This property has two sub-properties:
+#### `-splitmin (def. 0)`  
+Minimum split start area in height percentage.  
+#### `-splitmax (def. 100)`  
+Maximum split start area in height percentage.  
+
+| Original | `-splits 2`<br>+ `-seed 2`<br>+ `-crunch 50`<br>+ `-blackbg 1` | `-splits 4`<br>+ `-seed 7`<br>+ `-crunch 60`<br>+ `-blackbg 1` | `-splits 2`<br>`-seed 2` `-splitmin 50`<br>+ `-crunch 60`<br>+ `-blackbg 1` |
+| :------: | :--------: | :-----------------: | :---------: |
+| ![eathan](https://user-images.githubusercontent.com/42521608/186766074-cc400495-9510-41d4-afc3-8837fa836e30.png) | ![output](https://user-images.githubusercontent.com/42521608/186893560-2e12267b-37fe-4eca-b4c9-0a2fe502af76.png) | ![output](https://user-images.githubusercontent.com/42521608/186893281-8200fa52-78f8-4b1f-b55c-73ee6aba1068.png) | ![output](https://user-images.githubusercontent.com/42521608/186893859-50f7f30a-9ce1-4c34-9bf4-838ab35d9157.png) |
+
+#2: `node pngfucker.js -input eathan.png -seed 2 -splits 2 -regions 0 -crunch 50 -blackbg 1`  
+#3: `node pngfucker.js -input eathan.png -seed 7 -splits 4 -regions 0 -crunch 60 -blackbg 1`  
+#4: `node pngfucker.js -input eathan.png -seed 2 -splits 2 -regions 0 -crunch 50 -blackbg 1 -splitmin 50` 
+ 
