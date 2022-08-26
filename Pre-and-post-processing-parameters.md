@@ -3,8 +3,16 @@ These usually make the image prettier!
 `-crunch`, `-blackbg`, and `-div` are especially useful.
 
 ### `-contrast (-1 to 1, def 0)`
-Image contrast applied before corruption. 0 is neutral, -1 is the lowest contrast, 1 is the highest.  
+Image contrast applied before corruption. 0 is neutral, -1 is the lowest contrast, 1 is the highest.
+| Original | No contrast | `-contrast 0.5` | `-contrast -0.5` |
+| :------: | :--------: | :---------: | :---: |
+| ![eathan](https://user-images.githubusercontent.com/42521608/186766074-cc400495-9510-41d4-afc3-8837fa836e30.png) | ![output](https://user-images.githubusercontent.com/42521608/186897373-6254a0c0-f3fa-4843-be81-cbfd83806577.png) | ![output](https://user-images.githubusercontent.com/42521608/186897311-49ecb6f1-b2ed-4cb9-8a30-b063c63afb53.png) | ![output](https://user-images.githubusercontent.com/42521608/186897465-75258862-30f1-48a2-846b-b6770e5d40e2.png) |
   
+#2: `node pngfucker.js -input eathan.png -frames 20 -fps 10 -crunch 60 -seed 50 -splits 1 -regions 0 -shift 0 -div 1 -blackbg 1 -rmin -10 -rmax -8`  
+#3: `node pngfucker.js -input eathan.png -frames 20 -fps 10 -crunch 60 -seed 50 -splits 1 -regions 0 -shift 0 -div 1 -blackbg 1 -rmin -10 -rmax -8 -contrast 0.5`  
+#4: `node pngfucker.js -input eathan.png -frames 20 -fps 10 -crunch 60 -seed 50 -splits 1 -regions 0 -shift 0 -div 1 -blackbg 1 -rmin -10 -rmax -8 -contrast -0.5`
+
+
 ### `-mul (def. 1)`
 Multiplies output image size by this value.  
   
@@ -24,6 +32,19 @@ Using `-staticseed 0` means that the internal seed for each frame of an APNG wil
 Using `-staticseed 1` keeps it constant across all frames, so that your eyes don't go pop from the corruption!  
 This doesn't affect the ability to recreate the APNG corruption, so using the same -seed value will yield the same corruption with APNGs!  
 
+<details>
+<summary><b>Epilepsy warning, flashy example</b></summary>
+
+| Original | Without `-staticseed` | `-staticseed 1` |
+| :------: | :--------: | :---------: |
+| ![cube](https://cdn.discordapp.com/attachments/419150279137820673/1012691998962094250/cube.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012692873646452766/output.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012692160329568277/output.png) |
+
+</details>
+
+#2: `node pngfucker.js -input cube.png -seed 0 -blackbg 1`  
+#3: `node pngfucker.js -input cube.png -seed 0 -blackbg 1 -staticseed 1`
+
+
 ### `-crunch (def. 100, 1-100)`
 Resizes image to this percentage in pre-processing, and resizes them back to normal in post-processing, to "crunch" the pixels.  
 This gives a nice, pixel-like effect to the glitching, and it mostly works well with small low-detail images (256x256, 512x512, you get the idea)  
@@ -36,4 +57,16 @@ Usually, it looks way too "bright" on a white background, so `-blackbg 1` underl
   
 ### `-clamp (def. 1, 0 - no, 1 - yes)`
 This "localises" the corruption on a transparent image/APNG, ignoring corruption outside the "main area" of the image (unless its pixel delta is >64)  
-Without it, corruption affects the whole image. See examples #13 and #14 for more explanation!  
+Without it, corruption affects the whole image. See the examples below for more information!  
+NOTE: `-clamp` isn't compatible with `-blackbg`! (yet)
+
+<details>
+<summary><b>Epilepsy warning, flashy example</b></summary>
+
+| Original | Without `-clamp` | `-clamp 1` |
+| :------: | :--------: | :---------: |
+| ![cube](https://cdn.discordapp.com/attachments/419150279137820673/1012691998962094250/cube.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012693615673352252/output.png) | ![output](https://cdn.discordapp.com/attachments/419150279137820673/1012693555271176263/output.png) |
+
+#2: `node pngfucker.js -input cube.png -seed 0`  
+#3: `node pngfucker.js -input cube.png -seed 0 -clamp 1`
+</details>
